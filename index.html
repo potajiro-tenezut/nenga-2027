@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#f6f2e9">
+    <title>新しい一年に、ひとこと。</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./config.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <p id="demo-banner" class="demo-banner" hidden>サンプル表示です。本番のメッセージは取得しません。</p>
+      <header class="greeting">
+        <div class="seal" aria-hidden="true">迎<br>春</div>
+        <p class="eyebrow">HAPPY NEW YEAR <span id="year"></span></p>
+        <h1>新しい一年に、<br>ひとこと。</h1>
+        <p id="greeting" class="greeting-text"></p>
+      </header>
+
+      <section class="letter" aria-labelledby="letter-title">
+        <div class="letter-top" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="eyebrow">A LETTER FOR YOU</p>
+        <h2 id="letter-title">あなたへのメッセージ</h2>
+        <p class="guide">年賀状に書かれたIDを入力すると、<br>あなた宛てのメッセージが開きます。</p>
+        <form id="message-form" autocomplete="off">
+          <label for="recipient-id">年賀状のID</label>
+          <input id="recipient-id" name="recipient-id" type="text" maxlength="80"
+            autocapitalize="characters" autocorrect="off" spellcheck="false"
+            autocomplete="off" enterkeyhint="go" placeholder="例：ABCD-EFGH-2345"
+            aria-describedby="id-hint status" required>
+          <p id="id-hint" class="hint">半角・全角、大文字・小文字、ハイフンの有無はどちらでも大丈夫です。</p>
+          <button id="submit-button" type="submit">メッセージを開く <span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <article id="message" class="message" tabindex="-1" aria-labelledby="recipient-name" hidden>
+          <p class="eyebrow">DEAR YOU</p>
+          <h3 id="recipient-name"></h3>
+          <p id="message-body"></p>
+          <button id="close-message" type="button" class="text-button">メッセージを閉じる</button>
+        </article>
+      </section>
+      <footer>今年も、よい一年になりますように。</footer>
+      <noscript><p>メッセージを開くには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+    </main>
+  </body>
+</html>

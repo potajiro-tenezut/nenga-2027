@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f2e9;
+  --ink: #28352f;
+  --red: #a2372b;
+  --muted: #686b60;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: radial-gradient(ellipse at 100% 0, #e7dfcd80, transparent 55%); }
+.page { max-width: 640px; margin: 0 auto; padding: 54px 24px 30px; }
+.greeting { position: relative; padding: 22px 8px 38px; }
+.seal { position: absolute; right: 4px; top: 11px; border: 1.5px solid var(--red); padding: 9px 10px; color: var(--red); font: 20px/1.15 "Hiragino Mincho ProN", "Yu Mincho", serif; transform: rotate(5deg); }
+.eyebrow { color: var(--red); font-size: 10px; font-weight: 600; letter-spacing: .18em; }
+h1, h2, h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 500; }
+h1 { font-size: clamp(36px, 8vw, 48px); line-height: 1.6; letter-spacing: .06em; margin: 26px 0 20px; }
+.greeting-text { font-size: 14px; line-height: 2.1; white-space: pre-wrap; }
+.letter { background: #fffdf8; border: 1px solid #dfd9cb; border-radius: 5px; padding: 0 32px 24px; box-shadow: 0 14px 40px #36362408; }
+.letter-top { display: flex; justify-content: center; align-items: center; gap: 6px; margin: -1px -32px 28px; height: 7px; overflow: hidden; }
+.letter-top span { display: block; height: 3px; width: 40px; background: #b89b60; }
+.letter-top span:nth-child(2) { background: var(--red); width: 70px; }
+h2 { font-size: 23px; margin: 15px 0; }
+.guide { color: var(--muted); font-size: 14px; line-height: 1.9; margin-bottom: 27px; }
+label { display: block; font-size: 13px; margin-bottom: 9px; }
+input { width: 100%; border: 1px solid #b9b9ac; background: #fff; border-radius: 4px; padding: 15px 12px; color: var(--ink); font: 17px/1.3 ui-monospace, monospace; letter-spacing: .08em; }
+input::placeholder { font-family: inherit; color: #77796f; font-size: 14px; letter-spacing: 0; }
+input:focus-visible, button:focus-visible, .message:focus-visible { outline: 3px solid #b89b60; outline-offset: 4px; }
+.hint { color: var(--muted); font-size: 11px; line-height: 1.8; margin: 10px 0 20px; }
+button { width: 100%; min-height: 52px; padding: 14px; border: 0; border-radius: 4px; background: var(--red); color: white; cursor: pointer; font: inherit; font-size: 14px; }
+button span { margin-left: 12px; }
+button:hover { background: #892c22; }
+button:disabled { background: #83796e; cursor: wait; }
+.status { color: #8d2b23; font-size: 13px; line-height: 1.8; margin: 14px 0 0; overflow-wrap: anywhere; }
+.status:empty { display: none; }
+.message { border-top: 1px solid #e3d9c7; margin-top: 28px; padding-top: 24px; animation: open-letter .35s ease-out; }
+.message h3 { font-size: 21px; }
+#message-body { font-size: 15px; line-height: 2.2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.text-button { background: transparent; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; margin-top: 12px; }
+.text-button:hover { background: #f2ede3; }
+footer { text-align: center; margin-top: 35px; color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+.demo-banner { padding: 12px; border: 1px dashed #b89b60; font-size: 12px; line-height: 1.7; }
+@keyframes open-letter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 400px) { .page { padding: 30px 18px; } .letter { padding-left: 22px; padding-right: 22px; } .letter-top { margin-left: -22px; margin-right: -22px; } h2 { font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) { .message { animation: none; } }
