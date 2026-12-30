@@ -51,6 +51,7 @@
   // 戻る・進むで復元されたときやタブを隠したときにも、個別メッセージを残さない。
   window.addEventListener("pagehide", clearView);
   window.addEventListener("pageshow", clearView);
+  document.getElementById("post-dialog").addEventListener("close", clearView);
   document.addEventListener("visibilitychange", () => { if (document.hidden) clearView(); });
 
   form.addEventListener("submit", async (event) => {
