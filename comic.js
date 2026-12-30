@@ -65,6 +65,12 @@
   $("reader-restart").addEventListener("click", () => go(1));
   $("reader-page").addEventListener("change", (event) => go(event.target.value));
   $("reader-retry").addEventListener("click", render);
+  $("reader-zoom").addEventListener("click", () => {
+    const enlarged = document.body.classList.toggle("reader-zoomed");
+    $("reader-zoom").setAttribute("aria-pressed", String(enlarged));
+    $("reader-zoom").textContent = enlarged ? "全体表示に戻す" : "拡大して読む";
+    if (!enlarged) window.scrollTo({ top: 0, behavior: "instant" });
+  });
   document.addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(event.target.tagName)) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {

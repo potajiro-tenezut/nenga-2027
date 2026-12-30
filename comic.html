@@ -7,14 +7,14 @@
   <meta name="theme-color" content="#fff9ef">
   <title>Serendipity｜寄り道の読書室</title>
   <link rel="stylesheet" href="./style.css?v=20261230-thumbnail">
-  <link rel="stylesheet" href="./comic.css">
+  <link rel="stylesheet" href="./comic.css?v=20261230-fit">
   <script src="./config.js" defer></script>
   <script src="./content-defaults.js" defer></script>
   <script src="./api.js" defer></script>
   <script src="./content.js" defer></script>
   <script src="./passport.js" defer></script>
   <script src="./comic-navigation.js" defer></script>
-  <script src="./comic.js" defer></script>
+  <script src="./comic.js?v=20261230-fit" defer></script>
 </head>
 <body class="reading-room">
   <header class="reader-header">
@@ -30,7 +30,7 @@
     </section>
     <section id="reader" aria-label="漫画ビューア" hidden>
       <p class="reader-hint" data-copy="comic.swipeHint">右にスワイプで次のページへ。左にスワイプでもどります。</p>
-      <div class="reader-tools"><label for="reader-page">ページを選ぶ</label><select id="reader-page" aria-label="読みたいページ"></select><button id="reader-restart" type="button" class="text-link" data-copy="comic.restart">表紙から読む</button></div>
+      <div class="reader-tools"><label for="reader-page">ページを選ぶ</label><select id="reader-page" aria-label="読みたいページ"></select><button id="reader-restart" type="button" class="text-link" data-copy="comic.restart">表紙から読む</button><button id="reader-zoom" type="button" class="text-link reader-zoom" aria-pressed="false">拡大して読む</button></div>
       <div id="reader-stage" class="reader-stage" aria-label="漫画のページ（右にスワイプで次へ）"></div>
       <p id="reader-load-status" class="reader-load-status" role="status"></p>
       <button id="reader-retry" class="reader-retry" type="button" data-copy="comic.retry" hidden>もう一度読み込む</button>
