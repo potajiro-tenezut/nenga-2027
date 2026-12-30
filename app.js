@@ -1,138 +1,153 @@
 (() => {
   "use strict";
-  const config = window.NENGA_CONFIG || {};
+  const $ = (id) => document.getElementById(id);
+  const t = (key, variables) => window.ParkContent.text(key, variables);
   const demo = new URLSearchParams(window.location.search).get("demo") === "1";
-  const form = document.getElementById("message-form");
-  const input = document.getElementById("recipient-id");
-  const button = document.getElementById("submit-button");
-  const status = document.getElementById("status");
-  const message = document.getElementById("message");
-  const name = document.getElementById("recipient-name");
-  const body = document.getElementById("message-body");
+  const input = $("recipient-id"), button = $("submit-button"), status = $("status"), message = $("message");
   let activeRequest = null;
+  let session = null;
+  let pendingReply = null;
+  let demoRemaining = 3;
+  $("demo-banner").hidden = !demo;
+  if (demo) $("id-hint").textContent = "サンプルID：DEMO-2027。お手紙・返信はデモで、実際には送信・保存しません。";
 
-  document.getElementById("year").textContent = config.year || "";
-  document.getElementById("greeting").textContent = config.greeting || "";
-  document.getElementById("demo-banner").hidden = !demo;
-  if (demo) document.getElementById("id-hint").textContent = "サンプルID：DEMO-2027（本番のAPIには接続しません）";
-
-  function normalizeId(value) {
-    return String(value).normalize("NFKC").toUpperCase().replace(/[\s\-‐‑‒–—―−ー]/g, "");
-  }
-
+  function normalizeId(value) { return String(value).normalize("NFKC").toUpperCase().replace(/[\s\-‐‑‒–—―−ー]/g, ""); }
   function hideMessage() {
     message.hidden = true;
-    name.textContent = "";
-    body.textContent = "";
+    $("recipient-name").textContent = "";
+    $("message-body").textContent = "";
+    $("reply-section").hidden = true;
+    $("reply-text").value = "";
+    $("reply-text").readOnly = false;
+    $("reply-website").value = "";
+    $("reply-status").textContent = "";
+    $("reply-remaining").textContent = "";
+    $("reply-count").textContent = "0 / 1,000";
+    $("reply-button").disabled = false;
+    $("reply-button").textContent = t("reply.send");
+    $("reply-form").setAttribute("aria-busy", "false");
+    session = null; pendingReply = null;
   }
-
   function clearView() {
-    if (activeRequest) activeRequest.abort();
-    activeRequest = null;
-    hideMessage();
-    input.value = "";
-    input.removeAttribute("aria-invalid");
-    status.textContent = "";
-    button.disabled = false;
-    button.textContent = "メッセージを開く ↗";
-    form.setAttribute("aria-busy", "false");
+    activeRequest?.abort(); activeRequest = null;
+    hideMessage(); input.value = "";
+    input.removeAttribute("aria-invalid"); status.textContent = "";
+    button.disabled = false; button.textContent = t("post.open");
+    $("message-form").setAttribute("aria-busy", "false");
   }
-
-  document.getElementById("close-message").addEventListener("click", () => {
-    clearView();
-    input.focus();
-  });
+  function replyError(code) {
+    const map = { TOKEN_EXPIRED: "expired", INVALID_TOKEN: "expired", NOT_FOUND: "expired", REPLY_LIMIT: "limit",
+      COOLDOWN: "cooldown", DAILY_LIMIT: "busy", BUSY: "busy", RATE_LIMIT: "busy", INVALID_REPLY: "invalid",
+      REPLIES_DISABLED: "disabled", PAYLOAD_CONFLICT: "conflict" };
+    return t(`reply.${map[code] || "failed"}`);
+  }
+  function requestId() {
+    if (typeof window.crypto?.randomUUID === "function") return window.crypto.randomUUID();
+    const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+    const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+  }
+  $("close-message").addEventListener("click", () => { clearView(); input.focus(); });
   input.addEventListener("input", () => {
-    hideMessage();
-    input.removeAttribute("aria-invalid");
-    status.textContent = "";
-    if (activeRequest) activeRequest.abort();
+    activeRequest?.abort(); hideMessage(); input.removeAttribute("aria-invalid"); status.textContent = "";
   });
-  // 戻る・進むで復元されたときやタブを隠したときにも、個別メッセージを残さない。
   window.addEventListener("pagehide", clearView);
   window.addEventListener("pageshow", clearView);
-  document.getElementById("post-dialog").addEventListener("close", clearView);
+  $("post-dialog").addEventListener("close", clearView);
   document.addEventListener("visibilitychange", () => { if (document.hidden) clearView(); });
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (activeRequest) activeRequest.abort();
-    const controller = new AbortController();
-    activeRequest = controller;
+  $("message-form").addEventListener("submit", async (event) => {
+    event.preventDefault(); activeRequest?.abort();
+    const controller = new AbortController(); activeRequest = controller;
     const id = normalizeId(input.value);
-    hideMessage();
-    status.textContent = "";
-    input.removeAttribute("aria-invalid");
-
+    hideMessage(); status.textContent = ""; input.removeAttribute("aria-invalid");
     if (!/^[A-Z0-9]{8,32}$/.test(id)) {
-      input.setAttribute("aria-invalid", "true");
-      status.textContent = "年賀状のIDを確認してください。英数字8〜32文字で入力できます。";
-      input.focus();
-      activeRequest = null;
-      return;
+      input.setAttribute("aria-invalid", "true"); status.textContent = t("post.invalid"); input.focus(); activeRequest = null; return;
     }
-
-    const endpoint = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
-    if (!demo && !endpoint.test(config.apiUrl || "")) {
-      status.textContent = "ただいま準備中です。少し時間をおいて、もう一度お試しください。";
-      activeRequest = null;
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "メッセージを探しています…";
-    form.setAttribute("aria-busy", "true");
-    status.textContent = "読み込み中です。少しお待ちください。";
-    let timedOut = false;
-    const timeout = window.setTimeout(() => { timedOut = true; controller.abort(); }, 25000);
-
+    if (!demo && !window.NengaAPI.isConfigured()) { status.textContent = t("post.preparing"); activeRequest = null; return; }
+    button.disabled = true; button.textContent = t("post.busy");
+    $("message-form").setAttribute("aria-busy", "true"); status.textContent = t("post.loading");
     try {
       let data;
       if (demo) {
-        data = id === "DEMO2027"
-          ? { ok: true, recipient: "サンプルさん", message: "年賀状を見てくれてありがとう。\nこれは画面を確認するためのサンプルメッセージです。\n今年も、一緒に楽しい時間を過ごせますように。" }
-          : { ok: false, error: "NOT_FOUND" };
-      } else {
-        const url = new URL(config.apiUrl);
-        url.searchParams.set("id", id);
-        url.searchParams.set("_", String(Date.now()));
-        // カスタムヘッダーを付けず、GAS Content Serviceのリダイレクトを追う。
-        const response = await fetch(url, {
-          method: "GET", mode: "cors", credentials: "omit", redirect: "follow",
-          cache: "no-store", referrerPolicy: "no-referrer", signal: controller.signal,
-        });
-        if (!response.ok) throw new Error("Request failed");
-        data = await response.json();
-      }
+        if (id !== "DEMO2027") throw new window.NengaAPI.ApiError("NOT_FOUND");
+        data = { recipient: "サンプルさんへ", message: "年賀状を見てくれてありがとう。\nこれは画面確認用のお手紙です。\n今年も、たくさん笑って過ごせますように。", replyEnabled: demoRemaining > 0, replyRemaining: demoRemaining, replyToken: "demo-token" };
+      } else data = await window.NengaAPI.request("message", { id }, { signal: controller.signal });
       if (controller.signal.aborted || activeRequest !== controller) return;
-      if (data && data.ok === false && ["INVALID_ID", "NOT_FOUND"].includes(data.error)) {
-        input.setAttribute("aria-invalid", "true");
-        status.textContent = "メッセージが見つかりませんでした。年賀状のIDをもう一度確認してください。";
-        input.focus();
-        return;
+      if (typeof data.recipient !== "string" || typeof data.message !== "string" || !data.message.trim()) throw new Error("INVALID_RESPONSE");
+      $("recipient-name").textContent = data.recipient; $("message-body").textContent = data.message;
+      message.hidden = false; input.value = ""; status.textContent = t("post.received");
+      if (data.replyEnabled === true && typeof data.replyToken === "string" && Number.isInteger(data.replyRemaining) && data.replyRemaining > 0) {
+        session = { token: data.replyToken, remaining: data.replyRemaining };
+        $("reply-section").hidden = false;
+        $("reply-remaining").textContent = t("reply.remaining", { remaining: session.remaining });
       }
-      if (!data || data.ok !== true || typeof data.recipient !== "string" ||
-          typeof data.message !== "string" || !data.message.trim()) throw new Error("Invalid response");
-      // シートの内容はHTMLとして解釈しない。
-      name.textContent = data.recipient;
-      body.textContent = data.message;
-      message.hidden = false;
-      input.value = "";
-      status.textContent = "あなたへのメッセージが届きました。";
       message.focus();
     } catch (error) {
-      if (activeRequest !== controller) return;
-      if (error.name === "AbortError" && !timedOut) return;
-      status.textContent = timedOut
-        ? "読み込みに時間がかかっています。少し待ってから、もう一度お試しください。"
-        : "メッセージを取得できませんでした。通信環境を確認して、もう一度お試しください。";
+      if (activeRequest !== controller || error.code === "ABORTED") return;
+      if (["INVALID_ID", "NOT_FOUND"].includes(error.code)) {
+        input.setAttribute("aria-invalid", "true"); status.textContent = t("post.notFound"); input.focus();
+      } else status.textContent = t(error.code === "TIMEOUT" ? "post.timeout" : "post.unavailable");
     } finally {
-      window.clearTimeout(timeout);
       if (activeRequest === controller) {
+        activeRequest = null; button.disabled = false; button.textContent = t("post.open"); $("message-form").setAttribute("aria-busy", "false");
+      }
+    }
+  });
+  $("reply-text").addEventListener("input", () => {
+    $("reply-count").textContent = `${$("reply-text").value.length} / 1,000`;
+    $("reply-status").textContent = "";
+  });
+  $("reply-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!session || $("reply-button").disabled) return;
+    const text = $("reply-text").value.replace(/\r\n?/g, "\n").trim();
+    if (!text || text.length > 1000 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(text)) {
+      $("reply-status").textContent = t("reply.invalid"); return;
+    }
+    const currentSession = session;
+    const previous = pendingReply;
+    if (!previous) pendingReply = { requestId: requestId(), text, unknown: false };
+    if (pendingReply.text !== text) { $("reply-status").textContent = t("reply.conflict"); return; }
+    const pending = pendingReply;
+    const controller = new AbortController(); activeRequest = controller;
+    $("reply-button").disabled = true; $("reply-button").textContent = t("reply.sending");
+    $("reply-text").readOnly = true; $("reply-form").setAttribute("aria-busy", "true"); $("reply-status").textContent = "";
+    try {
+      let data;
+      if (demo) { demoRemaining--; data = { saved: true, replyRemaining: demoRemaining }; }
+      else {
+        if (pending.unknown) {
+          const result = await window.NengaAPI.request("replyStatus", { token: currentSession.token, requestId: pending.requestId }, { signal: controller.signal });
+          if (result.saved === true && Number.isInteger(result.replyRemaining)) data = { saved: true, replyRemaining: result.replyRemaining };
+          else if (result.saved !== false) throw new Error("INVALID_RESPONSE");
+        }
+        if (!data) data = await window.NengaAPI.request("reply", { token: currentSession.token, requestId: pending.requestId, text: pending.text, website: $("reply-website").value }, { signal: controller.signal });
+      }
+      if (controller.signal.aborted || session !== currentSession) return;
+      if (data.saved !== true || !Number.isInteger(data.replyRemaining) || data.replyRemaining < 0) throw new Error("INVALID_RESPONSE");
+      currentSession.remaining = data.replyRemaining;
+      $("reply-text").value = ""; $("reply-count").textContent = "0 / 1,000";
+      $("reply-status").textContent = demo ? "デモのお返事を受け取りました。実際には送信・保存していません。" : t("reply.received");
+      $("reply-remaining").textContent = t("reply.remaining", { remaining: currentSession.remaining });
+      pendingReply = null;
+    } catch (error) {
+      if (session !== currentSession || error.code === "ABORTED") return;
+      // 通信エラーでは保存済みの可能性がある。内容とrequestIdを維持して明示的に再確認する。
+      if (["NETWORK", "TIMEOUT", "INVALID_RESPONSE"].includes(error.code) || !error.code) {
+        pending.unknown = true; $("reply-status").textContent = t("reply.unknown");
+      } else {
+        $("reply-status").textContent = replyError(error.code);
+        pendingReply = null;
+        if (["TOKEN_EXPIRED", "INVALID_TOKEN", "NOT_FOUND", "REPLY_LIMIT", "REPLIES_DISABLED"].includes(error.code)) currentSession.remaining = 0;
+      }
+    } finally {
+      if (session === currentSession) {
         activeRequest = null;
-        button.disabled = false;
-        button.textContent = "メッセージを開く ↗";
-        form.setAttribute("aria-busy", "false");
+        $("reply-text").readOnly = !!pendingReply?.unknown;
+        $("reply-button").disabled = currentSession.remaining <= 0;
+        $("reply-button").textContent = t(pendingReply?.unknown ? "reply.retry" : "reply.send");
+        $("reply-form").setAttribute("aria-busy", "false");
       }
     }
   });

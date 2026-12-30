@@ -6,11 +6,15 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#fff9ef">
-  <meta name="description" content="あけまして、ワクワク。ぽるたちが待つ小さな遊園地で、新しい一年の寄り道を。">
-  <title>ぽるのニューイヤーパーク｜あけまして、ワクワク。</title>
+  <meta name="description" content="あけまして、ワクワク。みんなが待つ小さな遊園地で、新しい一年の寄り道を。">
+  <title>ニューイヤーパーク｜あけまして、ワクワク。</title>
   <link rel="preload" as="image" href="./assets/park-hero.jpg">
   <link rel="stylesheet" href="./style.css">
   <script src="./config.js" defer></script>
+  <script src="./content-defaults.js" defer></script>
+  <script src="./api.js" defer></script>
+  <script src="./content.js" defer></script>
+  <script src="./fortune.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./park.js" defer></script>
 </head>
@@ -18,101 +22,115 @@
   <a class="skip-link" href="#attractions">遊び場へスキップ</a>
   <p id="demo-banner" class="demo-banner" hidden>サンプルのパークです。ポストでは ID「DEMO-2027」でお手紙を試せます。</p>
   <header class="site-header wrap">
-    <a class="brand" href="#top" aria-label="ぽるのニューイヤーパーク トップ">
-      <svg class="brand-mascot" aria-hidden="true"><use href="./assets/characters.svg#poru"></use></svg>
-      <span>ぽるの<span class="brand-name">ニューイヤーパーク</span></span>
+    <a class="brand" href="#top" aria-label="ニューイヤーパーク トップ">
+      <svg class="brand-mascot" aria-hidden="true"><use href="./assets/characters.svg#host"></use></svg>
+      <span><span data-copy="brand.kicker">ちいさな</span><span class="brand-name" data-copy="brand.title">ニューイヤーパーク</span></span>
     </a>
     <nav aria-label="園内ナビゲーション">
-      <a href="#attractions">遊び場マップ</a><a href="#friends">パークのなかま</a>
-      <button class="nav-post" type="button" data-open="post-dialog"><svg aria-hidden="true"><use href="./assets/characters.svg#mail"></use></svg> あなたへの手紙</button>
+      <a href="#attractions" data-copy="nav.attractions">遊び場マップ</a><a href="#friends" data-copy="nav.guide">楽しみ方</a>
+      <button class="nav-post" type="button" data-open="post-dialog"><svg aria-hidden="true"><use href="./assets/characters.svg#mail"></use></svg> <span data-copy="nav.letter">あなたへの手紙</span></button>
     </nav>
-    <span class="open-badge"><i></i> 本日も、のんびり開園中</span>
+    <span class="open-badge"><i></i> <span data-copy="header.open">本日も、のんびり開園中</span></span>
   </header>
   <main id="top">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="small-spark">✳</span> A LITTLE PARK, A BRAND NEW YEAR.</p>
-        <h1 id="hero-title">あけまして、<br><span>ワクワク。</span></h1>
-        <p class="hero-description">年賀状のむこうに、ちいさな遊園地。<br>新しい一年のはじまりに、<br>ちょっとだけ、寄り道していきませんか。</p>
-        <button id="enter-park" class="ticket-button" type="button"><span class="ticket-star" aria-hidden="true">✦</span><span id="entry-label">パークにあそびにいく</span><span aria-hidden="true">↗</span></button>
-        <p class="ticket-caption">入園無料。お好きな順に、お好きなだけ。</p>
+        <p class="eyebrow"><span class="small-spark">✳</span> <span data-copy="hero.eyebrow">A LITTLE PARK, A BRAND NEW YEAR.</span></p>
+        <h1 id="hero-title"><span data-copy="hero.title.first">あけまして、</span><br><span data-copy="hero.title.second">ワクワク。</span></h1>
+        <p class="hero-description" data-copy="hero.description">年賀状のむこうに、ちいさな遊園地。<br>新しい一年のはじまりに、<br>ちょっとだけ、寄り道していきませんか。</p>
+        <button id="enter-park" class="ticket-button" type="button"><span class="ticket-star" aria-hidden="true">✦</span><span id="entry-label" data-copy="hero.entry">パークにあそびにいく</span><span aria-hidden="true">↗</span></button>
+        <p class="ticket-caption" data-copy="hero.ticketHint">入園無料。お好きな順に、お好きなだけ。</p>
         <div class="year-note"><span id="year">2027</span><span>HAPPY<br>NEW YEAR!</span><svg aria-hidden="true"><use href="./assets/characters.svg#spark"></use></svg></div>
       </div>
       <div class="hero-art">
-        <div class="art-caption"><span class="tiny-dot"></span> ぽるたちが、待ってるよ。</div>
-        <img src="./assets/park-hero.jpg" width="1536" height="1024" fetchpriority="high" alt="芽を頭に付けたぽる、星のきらり、郵便鳥のピコが待つ、観覧車とテントと郵便局の小さな遊園地">
-        <button class="map-pin pin-wheel" type="button" data-open="wheel-dialog"><span>01</span> はじまりの観覧車 <b aria-hidden="true">↗</b></button>
-        <button class="map-pin pin-star" type="button" data-open="star-dialog"><span>02</span> きらりの星あつめ <b aria-hidden="true">↗</b></button>
-        <button class="map-pin pin-post" type="button" data-open="post-dialog"><span>03</span> ひみつのポスト <b aria-hidden="true">↗</b></button>
-        <p class="map-hint">気になる場所をタップしてね <span aria-hidden="true">⤴</span></p>
+        <div class="art-caption"><span class="tiny-dot"></span> <span data-copy="hero.caption">みんなで、待ってるよ。</span></div>
+        <img src="./assets/park-hero.jpg" width="1536" height="1024" fetchpriority="high" alt="芽を頭に付けた丸いキャラクター、星のキャラクター、郵便鳥が待つ、観覧車とテントと郵便局の小さな遊園地">
+        <button class="map-pin pin-wheel" type="button" data-open="wheel-dialog"><span>01</span> <span data-copy="wheel.title">はじまりの観覧車</span> <b aria-hidden="true">↗</b></button>
+        <button class="map-pin pin-fortune" type="button" data-open="fortune-dialog"><span>02</span> <span data-copy="fortune.title">新年のおみくじ</span> <b aria-hidden="true">↗</b></button>
+        <button class="map-pin pin-post" type="button" data-open="post-dialog"><span>04</span> <span data-copy="post.title">ひみつのポスト</span> <b aria-hidden="true">↗</b></button>
+        <button class="map-pin pin-star" type="button" data-open="star-dialog"><span>03</span> <span data-copy="star.title">星のかけらあつめ</span> <b aria-hidden="true">↗</b></button>
+        <p class="map-hint"><span data-copy="hero.mapHint">気になる場所をタップしてね</span> <span aria-hidden="true">⤴</span></p>
       </div>
     </section>
     <div class="marquee" aria-hidden="true"><div><span>HELLO, NEW YEAR!</span><b>✳</b><span>SMALL ADVENTURES, BIG SMILES.</span><b>✳</b><span>きょうも、いい寄り道を。</span><b>✳</b><span>HELLO, NEW YEAR!</span><b>✳</b></div></div>
     <section class="park-section wrap" id="attractions" aria-labelledby="attractions-title">
-      <div class="section-heading"><div><p class="eyebrow">LET’S WANDER AROUND</p><h2 id="attractions-title">今年最初の寄り道は、<br class="mobile-only">どこにする？</h2></div><p class="section-note">遊ぶと、スタンプがひとつ。<br>ぜんぶ集めると、ちょっといいこと。</p></div>
+      <div class="section-heading"><div><p class="eyebrow" data-copy="attractions.eyebrow">LET’S WANDER AROUND</p><h2 id="attractions-title" data-copy="attractions.title">今年最初の寄り道は、<br class="mobile-only">どこにする？</h2></div><p class="section-note" data-copy="attractions.note">遊ぶと、スタンプがひとつ。<br>ぜんぶ集めると、ちょっといいこと。</p></div>
       <div class="attractions">
         <button class="attraction attraction-wheel" type="button" data-open="wheel-dialog">
           <span class="attraction-top"><span>01 / A NEW PERSPECTIVE</span><span class="duration">ひと息つこう</span></span>
           <span class="attraction-art wheel-card-art"><svg aria-hidden="true"><use href="./assets/characters.svg#ferris"></use></svg><i class="card-cloud cloud-one"></i><i class="card-cloud cloud-two"></i></span>
-          <span class="attraction-bottom"><span><strong>はじまりの観覧車</strong><span class="attraction-description">くるりと回って、今年の景色をひとつ。</span></span><span class="circle-arrow" aria-hidden="true">↗</span></span>
+          <span class="attraction-bottom"><span><strong data-copy="wheel.title">はじまりの観覧車</strong><span class="attraction-description" data-copy="wheel.description">くるりと回って、今年の景色をひとつ。</span></span><span class="circle-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="attraction attraction-fortune" type="button" data-open="fortune-dialog">
+          <span class="attraction-top"><span>02 / A LITTLE NEW YEAR LUCK</span><span class="duration">今年の運だめし</span></span>
+          <span class="attraction-art fortune-card-art"><svg aria-hidden="true"><use href="./assets/characters.svg#fortune"></use></svg><span class="fortune-card-spark" aria-hidden="true">✦</span></span>
+          <span class="attraction-bottom"><span><strong data-copy="fortune.title">新年のおみくじ</strong><span class="attraction-description" data-copy="fortune.description">今年の運だめし。ときどき、特別な一枚も。</span></span><span class="circle-arrow" aria-hidden="true">↗</span></span>
         </button>
         <button class="attraction attraction-star" type="button" data-open="star-dialog">
-          <span class="attraction-top"><span>02 / CATCH A LITTLE JOY</span><span class="duration">かんたんゲーム</span></span>
-          <span class="attraction-art star-card-art"><svg class="card-kirari" aria-hidden="true"><use href="./assets/characters.svg#kirari"></use></svg><span class="floating-star fs-one" aria-hidden="true">✦</span><span class="floating-star fs-two" aria-hidden="true">✧</span><span class="floating-star fs-three" aria-hidden="true">✦</span></span>
-          <span class="attraction-bottom"><span><strong>きらりの星あつめ</strong><span class="attraction-description">きらきらを5つ。小さなしあわせ探し。</span></span><span class="circle-arrow" aria-hidden="true">↗</span></span>
+          <span class="attraction-top"><span>03 / CATCH A LITTLE JOY</span><span class="duration">かんたんゲーム</span></span>
+          <span class="attraction-art star-card-art"><svg class="card-star" aria-hidden="true"><use href="./assets/characters.svg#star"></use></svg><span class="floating-star fs-one" aria-hidden="true">✦</span><span class="floating-star fs-two" aria-hidden="true">✧</span><span class="floating-star fs-three" aria-hidden="true">✦</span></span>
+          <span class="attraction-bottom"><span><strong data-copy="star.title">星のかけらあつめ</strong><span class="attraction-description" data-copy="star.description">きらきらを5つ。小さなしあわせ探し。</span></span><span class="circle-arrow" aria-hidden="true">↗</span></span>
         </button>
         <button class="attraction attraction-post" type="button" data-open="post-dialog">
-          <span class="attraction-top"><span>03 / A LETTER, JUST FOR YOU</span><span class="duration">年賀状のIDで</span></span>
-          <span class="attraction-art post-card-art"><svg class="card-piko" aria-hidden="true"><use href="./assets/characters.svg#piko"></use></svg><svg class="card-envelope" aria-hidden="true"><use href="./assets/characters.svg#mail"></use></svg><span class="post-dash" aria-hidden="true">· · · ·</span></span>
-          <span class="attraction-bottom"><span><strong>ひみつのポスト</strong><span class="attraction-description">あなたのために書いた、今年のひとこと。</span></span><span class="circle-arrow" aria-hidden="true">↗</span></span>
+          <span class="attraction-top"><span>04 / A LETTER, JUST FOR YOU</span><span class="duration">年賀状のIDで</span></span>
+          <span class="attraction-art post-card-art"><svg class="card-bird" aria-hidden="true"><use href="./assets/characters.svg#bird"></use></svg><svg class="card-envelope" aria-hidden="true"><use href="./assets/characters.svg#mail"></use></svg><span class="post-dash" aria-hidden="true">· · · ·</span></span>
+          <span class="attraction-bottom"><span><strong data-copy="post.title">ひみつのポスト</strong><span class="attraction-description" data-copy="post.description">あなたのために書いた、今年のひとこと。</span></span><span class="circle-arrow" aria-hidden="true">↗</span></span>
         </button>
       </div>
       <section class="passport" aria-labelledby="passport-title">
-        <div class="passport-label"><p class="eyebrow">YOUR LITTLE PASSPORT</p><h3 id="passport-title">寄り道スタンプ帳</h3><p>3つ集めて、パレードへ！</p></div>
+        <div class="passport-label"><p class="eyebrow" data-copy="passport.eyebrow">YOUR LITTLE PASSPORT</p><h3 id="passport-title" data-copy="passport.title">寄り道スタンプ帳</h3><p data-copy="passport.hint">4つ集めて、パレードへ！</p></div>
         <div class="stamps" aria-label="集めたスタンプ">
           <div class="stamp" data-stamp="wheel"><span class="stamp-symbol" aria-hidden="true">✳</span><span>観覧車</span><span class="stamp-state">まだ</span></div>
+          <div class="stamp" data-stamp="fortune"><span class="stamp-symbol" aria-hidden="true">福</span><span>おみくじ</span><span class="stamp-state">まだ</span></div>
           <div class="stamp" data-stamp="star"><span class="stamp-symbol" aria-hidden="true">✦</span><span>星あつめ</span><span class="stamp-state">まだ</span></div>
           <div class="stamp" data-stamp="post"><span class="stamp-symbol" aria-hidden="true">✉</span><span>ポスト</span><span class="stamp-state">まだ</span></div>
         </div>
-        <div class="passport-progress"><p><strong id="stamp-count">0</strong><span> / 3 stamps</span></p><button id="parade-button" class="parade-button" type="button" disabled><span aria-hidden="true">✧</span> パレードまで、あと3つ</button></div>
+        <div class="passport-progress"><p><strong id="stamp-count">0</strong><span> / 4 stamps</span></p><button id="parade-button" class="parade-button" type="button" disabled><span aria-hidden="true">✧</span> パレードまで、あと4つ</button></div>
         <p id="stamp-status" class="sr-only" role="status" aria-live="polite"></p>
       </section>
     </section>
-    <section id="friends" class="friends-section">
-      <div class="wrap"><div class="section-heading"><div><p class="eyebrow">MEET YOUR NEW FRIENDS</p><h2>このパークの、ゆかいな住人。</h2></div><p class="section-note">みんな、あなたに会えてうれしいみたい。</p></div>
-        <div class="friends">
-          <article class="friend"><div class="portrait portrait-poru"><svg aria-hidden="true"><use href="./assets/characters.svg#poru"></use></svg></div><div><span class="friend-role">のんびり案内係</span><h3>ぽる <small>PORU</small></h3><p>頭の芽は、好奇心のしるし。<br>得意なことは、すてきな寄り道。</p></div></article>
-          <article class="friend"><div class="portrait portrait-kirari"><svg aria-hidden="true"><use href="./assets/characters.svg#kirari"></use></svg></div><div><span class="friend-role">星のかけらコレクター</span><h3>きらり <small>KIRARI</small></h3><p>小さな「いいこと」を見つける名人。<br>うれしいと、ちょっと光ります。</p></div></article>
-          <article class="friend"><div class="portrait portrait-piko"><svg aria-hidden="true"><use href="./assets/characters.svg#piko"></use></svg></div><div><span class="friend-role">お手紙はいたつ係</span><h3>ピコ <small>PIKO</small></h3><p>想いを運ぶ、ちいさな郵便屋さん。<br>お手紙は、そっと大切に。</p></div></article>
-        </div>
+    <section id="friends" class="friends-section"><div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow" data-copy="guide.eyebrow">TAKE YOUR TIME</p><h2 data-copy="guide.title">ここでは、自分のペースで。</h2></div><p class="section-note" data-copy="guide.note">好きなところから、楽しんでいってください。</p></div>
+      <div class="friends">
+        <article class="friend"><div class="portrait portrait-host"><svg aria-hidden="true"><use href="./assets/characters.svg#host"></use></svg></div><div><h3 data-copy="guide.1.title">気になるところから</h3><p data-copy="guide.1.body">マップをタップして、好きな遊び場へ。<br>順番は、決まっていません。</p></div></article>
+        <article class="friend"><div class="portrait portrait-star"><svg aria-hidden="true"><use href="./assets/characters.svg#star"></use></svg></div><div><h3 data-copy="guide.2.title">のんびり、何度でも</h3><p data-copy="guide.2.body">急がなくても大丈夫。<br>ちょっとした寄り道を、楽しんで。</p></div></article>
+        <article class="friend"><div class="portrait portrait-bird"><svg aria-hidden="true"><use href="./assets/characters.svg#bird"></use></svg></div><div><h3 data-copy="guide.3.title">ひとこと、お届け</h3><p data-copy="guide.3.body">個別のお手紙は、年賀状のIDで。<br>お返事も、気軽にどうぞ。</p></div></article>
       </div>
-    </section>
-    <section class="farewell wrap"><svg class="farewell-spark" aria-hidden="true"><use href="./assets/characters.svg#spark"></use></svg><p class="eyebrow">THANK YOU FOR DROPPING BY</p><h2>今年も、いっしょに<br>たくさん笑えますように。</h2><p id="greeting" class="greeting-text"></p><button type="button" class="text-link" data-open="post-dialog">あなたへのお手紙はこちら <span aria-hidden="true">↗</span></button></section>
+    </div></section>
+    <section class="farewell wrap"><svg class="farewell-spark" aria-hidden="true"><use href="./assets/characters.svg#spark"></use></svg><p class="eyebrow" data-copy="footer.eyebrow">THANK YOU FOR DROPPING BY</p><h2 data-copy="footer.title">今年も、いっしょに<br>たくさん笑えますように。</h2><p id="greeting" class="greeting-text" data-copy="footer.greeting"></p><button type="button" class="text-link" data-open="post-dialog" data-copy="footer.postLink">あなたへのお手紙はこちら <span aria-hidden="true">↗</span></button></section>
   </main>
-  <footer class="site-footer wrap"><a class="footer-brand" href="#top">PORU’S NEW YEAR PARK</a><span>寄り道も、いい一年のはじまり。</span><a href="#top" class="back-top">入口にもどる ↑</a></footer>
+  <footer class="site-footer wrap"><a class="footer-brand" href="#top" data-copy="footer.brand">NEW YEAR PARK</a><span data-copy="footer.note">寄り道も、いい一年のはじまり。</span><a href="#top" class="back-top" data-copy="footer.backTop">入口にもどる ↑</a></footer>
   <div id="confetti" aria-hidden="true"></div>
   <dialog id="wheel-dialog" class="park-dialog" aria-labelledby="wheel-title">
-    <div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="観覧車を閉じる">×</button><p class="eyebrow">ATTRACTION 01</p><h2 id="wheel-title">はじまりの観覧車</h2><p class="dialog-intro">少し高いところから、新しい一年を見てみよう。</p>
-      <div class="ride-scene"><span class="ride-cloud rc-one"></span><span class="ride-cloud rc-two"></span><div class="wheel-support"></div><svg id="ride-wheel" class="ride-wheel" aria-hidden="true"><use href="./assets/characters.svg#wheel-ring"></use></svg><svg class="ride-poru" aria-hidden="true"><use href="./assets/characters.svg#poru"></use></svg><div class="ride-ground"></div></div>
-      <div id="wheel-result" class="ride-result" role="status" aria-live="polite"><span class="result-tag">ぽるから、ひとこと</span><h3 id="wheel-result-title">今年は、どんな景色が待っている？</h3><p id="wheel-result-body">チケットは、あなたの好奇心。さあ、ひと回り。</p></div>
-      <button id="ride-button" class="primary-button mint-button" type="button">観覧車にのる <span aria-hidden="true">↗</span></button>
+    <div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="観覧車を閉じる">×</button><p class="eyebrow">ATTRACTION 01</p><h2 id="wheel-title" data-copy="wheel.title">はじまりの観覧車</h2><p class="dialog-intro" data-copy="wheel.intro">少し高いところから、新しい一年を見てみよう。</p>
+      <div class="ride-scene"><span class="ride-cloud rc-one"></span><span class="ride-cloud rc-two"></span><div class="wheel-support"></div><svg id="ride-wheel" class="ride-wheel" aria-hidden="true"><use href="./assets/characters.svg#wheel-ring"></use></svg><svg class="ride-host" aria-hidden="true"><use href="./assets/characters.svg#host"></use></svg><div class="ride-ground"></div></div>
+      <div id="wheel-result" class="ride-result" role="status" aria-live="polite"><span class="result-tag" data-copy="wheel.label">ひと息ついて、ひとこと</span><h3 id="wheel-result-title" data-copy="wheel.initialTitle">今年は、どんな景色が待っている？</h3><p id="wheel-result-body" data-copy="wheel.initialBody">チケットは、あなたの好奇心。さあ、ひと回り。</p></div>
+      <button id="ride-button" class="primary-button mint-button" type="button" data-copy="wheel.start">観覧車にのる <span aria-hidden="true">↗</span></button>
     </div>
   </dialog>
+  <dialog id="fortune-dialog" class="park-dialog fortune-dialog" aria-labelledby="fortune-title"><div class="dialog-inner">
+    <button class="dialog-close" type="button" data-close aria-label="おみくじを閉じる">×</button><p class="eyebrow">ATTRACTION 02</p><h2 id="fortune-title" data-copy="fortune.title">新年のおみくじ</h2><p class="dialog-intro" data-copy="fortune.intro">新しい一年に、ひとつの楽しみを。<br>何度引いても大丈夫。気軽な運だめしです。</p>
+    <div id="fortune-stage" class="fortune-stage"><svg class="fortune-box" aria-hidden="true"><use href="./assets/characters.svg#fortune"></use></svg><span class="fortune-stage-spark" aria-hidden="true">✧</span></div>
+    <article id="fortune-result" class="fortune-result" role="status" aria-live="polite"><p id="fortune-rarity" class="fortune-rarity" hidden>SECRET RARE</p><p id="fortune-rank" class="fortune-rank" hidden></p><h3 id="fortune-result-title" data-copy="fortune.initialTitle">今年の一枚を、どうぞ。</h3><p id="fortune-result-body" data-copy="fortune.initialBody">大吉、吉、中吉。ときには、ちょっと特別な一枚も。</p></article><button id="fortune-button" class="primary-button yellow-button" type="button" data-copy="fortune.draw">おみくじを引く ✦</button>
+  </div></dialog>
   <dialog id="star-dialog" class="park-dialog" aria-labelledby="star-title">
-    <div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="星あつめを閉じる">×</button><p class="eyebrow">ATTRACTION 02</p><h2 id="star-title">きらりの星あつめ</h2><p class="dialog-intro">光る星をタップして、5つあつめよう。<br>時間制限はないから、のんびりね。</p>
-      <div class="star-board"><span class="sky-moon" aria-hidden="true"></span><span class="sky-specks" aria-hidden="true">·　✧　　 ·<br>　·　　　·　✧<br>✧　　·　　　·</span><span id="star-progress" class="star-progress" role="status" aria-live="polite">0 / 5</span><button id="catch-star" class="catch-star" type="button" aria-label="光る星をつかまえる"><svg aria-hidden="true"><use href="./assets/characters.svg#happy-star"></use></svg></button><svg class="board-kirari" aria-hidden="true"><use href="./assets/characters.svg#kirari"></use></svg><p id="star-cheer" class="star-cheer">最初のきらきら、見つけた？</p></div>
-      <p id="star-result" class="star-result" role="status" aria-live="polite">星をタップすると、きらりがよろこびます。</p><button id="star-reset" class="primary-button yellow-button" type="button">はじめからあそぶ <span aria-hidden="true">↻</span></button>
+    <div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="星あつめを閉じる">×</button><p class="eyebrow">ATTRACTION 03</p><h2 id="star-title" data-copy="star.title">星のかけらあつめ</h2><p class="dialog-intro" data-copy="star.intro">光る星をタップして、5つあつめよう。<br>時間制限はないから、のんびりね。</p>
+      <div class="star-board"><span class="sky-moon" aria-hidden="true"></span><span class="sky-specks" aria-hidden="true">·　✧　　 ·<br>　·　　　·　✧<br>✧　　·　　　·</span><span id="star-progress" class="star-progress" role="status" aria-live="polite">0 / 5</span><button id="catch-star" class="catch-star" type="button" aria-label="光る星をつかまえる"><svg aria-hidden="true"><use href="./assets/characters.svg#happy-star"></use></svg></button><svg class="board-star" aria-hidden="true"><use href="./assets/characters.svg#star"></use></svg><p id="star-cheer" class="star-cheer" data-copy="star.cheer.0">最初のきらきら、見つけた？</p></div>
+      <p id="star-result" class="star-result" role="status" aria-live="polite" data-copy="star.initial">星をタップして、小さなしあわせを見つけよう。</p><button id="star-reset" class="primary-button yellow-button" type="button" data-copy="star.reset">はじめからあそぶ <span aria-hidden="true">↻</span></button>
     </div>
   </dialog>
   <dialog id="post-dialog" class="park-dialog post-dialog" aria-labelledby="letter-title">
-    <div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="ポストを閉じる">×</button><div class="post-heading"><svg aria-hidden="true"><use href="./assets/characters.svg#piko"></use></svg><div><p class="eyebrow">ATTRACTION 03</p><h2 id="letter-title">ひみつのポスト</h2></div></div><p class="dialog-intro">年賀状のIDをピコに教えると、<br>あなた宛てのお手紙を探してくれます。</p>
-      <p id="post-preparing" class="preparing-note" hidden>ピコは、ただいまお手紙を配達する準備中です。<br>パークの遊び場は、ひと足先に楽しんでいってね。</p>
-      <form id="message-form" autocomplete="off"><label for="recipient-id">年賀状に書かれたID</label><input id="recipient-id" name="recipient-id" type="text" maxlength="80" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go" placeholder="例：ABCD-EFGH-2345" aria-describedby="id-hint status" required><p id="id-hint" class="hint">全角・半角、大文字・小文字、ハイフンの有無はどちらでも大丈夫。</p><button id="submit-button" class="primary-button coral-button" type="submit">メッセージを開く <span aria-hidden="true">↗</span></button></form>
-      <p id="status" class="status" role="status" aria-live="polite"></p><article id="message" class="message" tabindex="-1" aria-labelledby="recipient-name" hidden><p class="eyebrow">A LETTER, JUST FOR YOU</p><h3 id="recipient-name"></h3><p id="message-body"></p><button id="close-message" type="button" class="text-link">お手紙をしまう</button></article>
-      <p class="post-stamp-note">ポストに来てくれたあなたにも、寄り道スタンプをひとつ。</p>
+    <div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="ポストを閉じる">×</button><div class="post-heading"><svg aria-hidden="true"><use href="./assets/characters.svg#bird"></use></svg><div><p class="eyebrow">ATTRACTION 04</p><h2 id="letter-title" data-copy="post.title">ひみつのポスト</h2></div></div><p class="dialog-intro" data-copy="post.intro">年賀状のIDを教えてください。<br>あなた宛てのお手紙をお届けします。</p>
+      <p id="post-preparing" class="preparing-note" data-copy="post.preparing" hidden>ただいま、お手紙を配達する準備中です。<br>パークの遊び場は、ひと足先に楽しんでいってね。</p>
+      <form id="message-form" autocomplete="off"><label for="recipient-id" data-copy="post.idLabel">年賀状に書かれたID</label><input id="recipient-id" name="recipient-id" type="text" maxlength="80" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go" placeholder="例：ABCD-EFGH-2345-6789" data-copy-placeholder="post.idPlaceholder" aria-describedby="id-hint status" required><p id="id-hint" class="hint" data-copy="post.idHint">全角・半角、大文字・小文字、ハイフンの有無はどちらでも大丈夫。</p><button id="submit-button" class="primary-button coral-button" type="submit" data-copy="post.open">メッセージを開く <span aria-hidden="true">↗</span></button></form>
+      <p id="status" class="status" role="status" aria-live="polite"></p><article id="message" class="message" tabindex="-1" aria-labelledby="recipient-name" hidden><p class="eyebrow">A LETTER, JUST FOR YOU</p><h3 id="recipient-name"></h3><p id="message-body"></p><section id="reply-section" class="reply-section" hidden>
+        <h4 data-copy="reply.title">ひとこと、お返事を。</h4><p class="reply-intro" data-copy="reply.intro">お返事は送り主だけが読むスプレッドシートに届きます。この画面を閉じると、入力内容は消えます。</p>
+        <form id="reply-form" autocomplete="off"><label for="reply-text" data-copy="reply.label">返信メッセージ（1,000文字まで）</label><textarea id="reply-text" name="reply-text" rows="5" maxlength="1000" required data-copy-placeholder="reply.placeholder" placeholder="今年もよろしく！ など、気軽にどうぞ。" aria-describedby="reply-count reply-status reply-remaining"></textarea><div class="reply-meta"><span id="reply-remaining"></span><span id="reply-count">0 / 1,000</span></div><div class="honeypot" aria-hidden="true"><label for="reply-website">Webサイト（空欄のまま）</label><input id="reply-website" name="website" tabindex="-1" autocomplete="off"></div><button id="reply-button" type="submit" class="primary-button coral-button" data-copy="reply.send">返信を送る ↗</button></form><p id="reply-status" class="status" role="status" aria-live="polite"></p>
+      </section><button id="close-message" type="button" class="text-link" data-copy="post.close">お手紙をしまう</button></article>
+      <p class="post-stamp-note" data-copy="post.stampNote">ポストに来てくれたあなたにも、寄り道スタンプをひとつ。</p>
     </div>
   </dialog>
-  <dialog id="parade-dialog" class="park-dialog parade-dialog" aria-labelledby="parade-title"><div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="パレードを閉じる">×</button><p class="eyebrow">YOU FOUND ALL THE LITTLE JOYS!</p><h2 id="parade-title">あなたのための、<br>ちいさなパレード。</h2><p>ぜんぶの寄り道、ありがとう。<br>今年も、小さなしあわせをたくさん見つけよう。</p><div class="parade-stage"><span class="firework firework-one" aria-hidden="true">✳</span><span class="firework firework-two" aria-hidden="true">✺</span><span class="firework firework-three" aria-hidden="true">✧</span><div class="parade-friends"><svg aria-hidden="true"><use href="./assets/characters.svg#piko"></use></svg><svg aria-hidden="true"><use href="./assets/characters.svg#poru"></use></svg><svg aria-hidden="true"><use href="./assets/characters.svg#kirari"></use></svg></div><p>HAVE A WONDERFUL <span id="parade-year">2027</span>!</p></div><button type="button" class="primary-button yellow-button" data-close>もう少し、パークであそぶ <span aria-hidden="true">↗</span></button></div></dialog>
+  <dialog id="parade-dialog" class="park-dialog parade-dialog" aria-labelledby="parade-title"><div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="パレードを閉じる">×</button><p class="eyebrow" data-copy="parade.eyebrow">YOU FOUND ALL THE LITTLE JOYS!</p><h2 id="parade-title" data-copy="parade.title">あなたのための、<br>ちいさなパレード。</h2><p data-copy="parade.body">ぜんぶの寄り道、ありがとう。<br>今年も、小さなしあわせをたくさん見つけよう。</p><div class="parade-stage"><span class="firework firework-one" aria-hidden="true">✳</span><span class="firework firework-two" aria-hidden="true">✺</span><span class="firework firework-three" aria-hidden="true">✧</span><div class="parade-friends"><svg aria-hidden="true"><use href="./assets/characters.svg#bird"></use></svg><svg aria-hidden="true"><use href="./assets/characters.svg#host"></use></svg><svg aria-hidden="true"><use href="./assets/characters.svg#star"></use></svg></div><p>HAVE A WONDERFUL <span id="parade-year">2027</span>!</p></div><button type="button" class="primary-button yellow-button" data-close data-copy="parade.again">もう少し、パークであそぶ <span aria-hidden="true">↗</span></button></div></dialog>
   <noscript><p class="noscript-note">パークの遊び場とお手紙を開くには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
 </body>
 </html>
