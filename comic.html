@@ -34,7 +34,11 @@
       <div id="reader-stage" class="reader-stage" aria-label="漫画のページ（右にスワイプで次へ）"></div>
       <p id="reader-load-status" class="reader-load-status" role="status"></p>
       <button id="reader-retry" class="reader-retry" type="button" data-copy="comic.retry" hidden>もう一度読み込む</button>
-      <p id="reader-finished" class="reader-finished" data-copy="comic.finished" hidden>最後まで読んでくれて、ありがとう。ひみつのポストから、感想も送れます。</p>
+      <div id="reader-finished" class="reader-finished" hidden>
+        <p data-copy="comic.finished">最後まで読んでくれて、ありがとう。ひみつのポストから、感想も送れます。</p>
+        <a class="reader-feedback" href="./#post" data-copy="comic.feedback">ひみつのポストへ感想を送る ↗</a>
+        <p class="reader-feedback-hint" data-copy="comic.feedbackHint">年賀状のIDでお手紙を開いて、その下の返信欄から感想を送れます。</p>
+      </div>
       <nav class="reader-navigation" aria-label="ページ送り">
         <button id="reader-next" type="button" data-copy="comic.next">← 次のページ</button>
         <span id="reader-counter" role="status" aria-live="polite" aria-atomic="true"></span>

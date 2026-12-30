@@ -123,4 +123,9 @@
   $("post-preparing").hidden = demo || window.NengaAPI.isConfigured();
   window.addEventListener("park:content", updateStamps);
   window.addEventListener("park:stamps", updateStamps); updateStamps();
+  function revealComicEntry() {
+    if (window.location.hash === "#comic") $("comic-entry").open = true;
+  }
+  window.addEventListener("hashchange", revealComicEntry);
+  revealComicEntry();
 })();

@@ -2186,23 +2186,25 @@ body:has(dialog[open]) {
 @media (max-width:800px) { .passport-label { flex-basis: 100%; text-align: center; } .stamps { width: 100%; justify-content: center; padding: 0; border: 0; } .fortune-card-art > svg { width: 115px; height: 130px; left: calc(50% - 58px); top: 0; } .fortune-card-spark { right: 13%; font-size: 22px; } }
 @media (max-width:480px) { .pin-star { top: 47%; left: 1%; } .stamps { gap: 12px; } .stamp { width: 63px; height: 63px; font-size: 8px; } .fortune-card-art > svg { height: 137px; top: 4px; } .fortune-result h3 { font-size: 16px; } .fortune-result > p:last-child { font-size: 11px; } .reply-meta { font-size: 9px; } }
 
-/* スタンプ2つで開く、寄り道の読書室 */
-.comic-entry { padding-block:50px 85px; scroll-margin-top:25px; }
-.comic-ticket { display:grid; grid-template-columns:minmax(200px,.65fr) 1.35fr; gap:clamp(28px,6vw,90px); align-items:center; background:#f4eddd; border:1px solid #e4dcc9; border-radius:28px; padding:clamp(28px,5vw,66px); position:relative; overflow:hidden; }
-.comic-ticket::after { content:""; position:absolute; inset:15px; border:1px dashed #d4c7aa; border-radius:17px; pointer-events:none; }
-.comic-cover-wrap { position:relative; max-width:275px; margin:auto; padding:12px 12px 35px; background:#fffaf1; box-shadow:0 15px 35px #344c4315; transform:rotate(-4deg); }
-.comic-cover { display:block; width:100%; height:auto; }
-.comic-cover-tag { position:absolute; bottom:12px; left:0; width:100%; font-size:8px; letter-spacing:.16em; text-align:center; color:var(--muted); }
-.comic-entry-copy { position:relative; z-index:1; }
-.comic-entry-copy h2 { font-size:clamp(25px,3vw,36px); line-height:1.5; margin:12px 0 18px; }
-.comic-entry-copy .eyebrow { font-size:11px; }
-.comic-book-title { font:500 24px/1.6 Georgia,"Yu Mincho",serif; }
-.comic-book-title span { display:block; font:400 12px/1.8 -apple-system,BlinkMacSystemFont,"Yu Gothic",sans-serif; letter-spacing:.1em; }
-.comic-entry-note { white-space:pre-line; font-size:14px; line-height:2.1; max-width:40em; }
-.comic-entry .primary-button,.reader-locked .primary-button { display:inline-flex; align-items:center; justify-content:center; width:auto; min-width:160px; }
-.comic-entry-status { font-size:12px; color:var(--muted); line-height:1.9; margin:24px 0 12px; }
-.comic-lock { border:1px dashed #b8b8a5; border-radius:30px; display:inline-flex; padding:14px 24px; margin:0; font-size:13px; }
-.comic-map-link { display:block; width:fit-content; margin-top:20px; font-size:12px; }
-.comic-ticket.is-unlocked { background:#ecf1e7; border-color:#d5dfcc; }
-.comic-ticket.is-unlocked::after { border-color:#b8c9ad; }
-@media(max-width:700px) { .comic-ticket { grid-template-columns:1fr; padding:34px 28px; gap:28px; } .comic-cover-wrap { width:160px; } .comic-entry-copy { text-align:center; } .comic-entry-copy h2 { margin-bottom:10px; } .comic-entry-note { text-align:left; } .comic-map-link { margin-inline:auto; } .comic-entry { padding-block:15px 55px; } }
+/* パークの片隅に置く、おまけの読書室 */
+.comic-entry { max-width:820px; padding-block:20px 35px; scroll-margin-top:25px; }
+.comic-extra { border-block:1px solid var(--line); }
+.comic-extra summary { display:flex; align-items:center; gap:18px; padding:20px 4px; cursor:pointer; list-style:none; }
+.comic-extra summary::-webkit-details-marker { display:none; }
+.comic-extra summary:focus-visible { outline:3px solid #4c91aa; outline-offset:5px; }
+.comic-cover { display:block; flex-shrink:0; width:52px; height:auto; border-radius:2px; }
+.comic-summary-copy { display:grid; gap:6px; min-width:0; }
+.comic-bonus-label { font-size:10px; color:var(--muted); letter-spacing:.1em; }
+.comic-summary-copy strong { font-size:17px; font-weight:600; }
+.comic-book-title { font-size:11px; color:var(--muted); line-height:1.7; }
+.comic-summary-toggle { margin-left:auto; font-size:21px; color:var(--muted); }
+.comic-extra[open] .comic-summary-toggle { transform:rotate(45deg); }
+.comic-entry-copy { padding:0 4px 24px 74px; }
+.comic-entry-note { white-space:pre-line; font-size:13px; line-height:2; margin:0 0 12px; }
+.reader-locked .primary-button { display:inline-flex; align-items:center; justify-content:center; width:auto; min-width:160px; }
+.comic-entry-status { font-size:11px; color:var(--muted); line-height:1.9; margin:0 0 12px; }
+.comic-lock { font-size:12px; color:var(--muted); margin:0; }
+.comic-read-link { display:inline-block; padding-block:9px; font-size:13px; font-weight:600; }
+.comic-map-link { display:block; width:fit-content; margin-top:12px; font-size:11px; }
+.post-comic-hint { font-size:12px; line-height:1.9; padding:12px 14px; border-radius:7px; background:#edf1e7; }
+@media(max-width:500px) { .comic-entry { padding-block:10px 20px; } .comic-extra summary { gap:14px; padding-block:17px; } .comic-cover { width:42px; } .comic-summary-copy strong { font-size:15px; } .comic-book-title { font-size:10px; } .comic-entry-copy { padding-left:4px; } }

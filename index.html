@@ -18,6 +18,7 @@
   <script src="./passport.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./park.js" defer></script>
+  <script src="./post-route.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#attractions">遊び場へスキップ</a>
@@ -72,7 +73,7 @@
           <span class="attraction-art star-card-art"><svg class="card-star" aria-hidden="true"><use href="./assets/characters.svg#star"></use></svg><span class="floating-star fs-one" aria-hidden="true">✦</span><span class="floating-star fs-two" aria-hidden="true">✧</span><span class="floating-star fs-three" aria-hidden="true">✦</span></span>
           <span class="attraction-bottom"><span><strong data-copy="star.title">星のかけらあつめ</strong><span class="attraction-description" data-copy="star.description">きらきらを5つ。小さなしあわせ探し。</span></span><span class="circle-arrow" aria-hidden="true">↗</span></span>
         </button>
-        <button class="attraction attraction-post" type="button" data-open="post-dialog">
+        <button id="post-entry" class="attraction attraction-post" type="button" data-open="post-dialog">
           <span class="attraction-top"><span>04 / A LETTER, JUST FOR YOU</span><span class="duration">年賀状のIDで</span></span>
           <span class="attraction-art post-card-art"><svg class="card-bird" aria-hidden="true"><use href="./assets/characters.svg#bird"></use></svg><svg class="card-envelope" aria-hidden="true"><use href="./assets/characters.svg#mail"></use></svg><span class="post-dash" aria-hidden="true">· · · ·</span></span>
           <span class="attraction-bottom"><span><strong data-copy="post.title">ひみつのポスト</strong><span class="attraction-description" data-copy="post.description">あなたのために書いた、今年のひとこと。</span></span><span class="circle-arrow" aria-hidden="true">↗</span></span>
@@ -90,21 +91,6 @@
         <p id="stamp-status" class="sr-only" role="status" aria-live="polite"></p>
       </section>
     </section>
-    <section id="comic" class="comic-entry wrap" aria-labelledby="comic-entry-title">
-      <div id="comic-entry" class="comic-ticket">
-        <div class="comic-cover-wrap"><img class="comic-cover" src="./assets/comic/cover.webp" alt="漫画 Serendipity の表紙" width="420" height="596" loading="lazy"><span class="comic-cover-tag" aria-hidden="true">A LITTLE READING ROOM</span></div>
-        <div class="comic-entry-copy">
-          <p class="eyebrow" data-copy="comic.eyebrow">A STORY ON YOUR WAY</p>
-          <h2 id="comic-entry-title" data-copy="comic.title">寄り道の読書室</h2>
-          <p class="comic-book-title">Serendipity <span>— 君の名を、もう一度。</span></p>
-          <p class="comic-entry-note" data-copy="comic.entryNote">少しひと休みして、物語のなかへ。自作の漫画を置いてみました。楽しんでもらえたらうれしいです。</p>
-          <p id="comic-entry-status" class="comic-entry-status" role="status">寄り道スタンプを2つ集めると、読書室が開きます。</p>
-          <p id="comic-lock" class="comic-lock">読書室まで、あと2スタンプ</p>
-          <a id="comic-read-link" class="primary-button coral-button" href="./comic.html" data-copy="comic.read" hidden>漫画を読む ↗</a>
-          <a class="text-link comic-map-link" href="#attractions" data-copy="comic.map">遊び場マップへ ↑</a>
-        </div>
-      </div>
-    </section>
     <section id="friends" class="friends-section"><div class="wrap">
       <div class="section-heading"><div><p class="eyebrow" data-copy="guide.eyebrow">TAKE YOUR TIME</p><h2 data-copy="guide.title">ここでは、自分のペースで。</h2></div><p class="section-note" data-copy="guide.note">好きなところから、楽しんでいってください。</p></div>
       <div class="friends">
@@ -113,6 +99,22 @@
         <article class="friend"><div class="portrait portrait-bird"><svg aria-hidden="true"><use href="./assets/characters.svg#bird"></use></svg></div><div><h3 data-copy="guide.3.title">ひとこと、お届け</h3><p data-copy="guide.3.body">個別のお手紙は、年賀状のIDで。<br>お返事も、気軽にどうぞ。</p></div></article>
       </div>
     </div></section>
+    <section id="comic" class="comic-entry wrap" aria-labelledby="comic-entry-title">
+      <details id="comic-entry" class="comic-extra">
+        <summary>
+          <img class="comic-cover" src="./assets/comic/cover.webp" alt="" width="420" height="596" loading="lazy">
+          <span class="comic-summary-copy"><span class="comic-bonus-label" data-copy="comic.bonusLabel">ちいさなおまけ</span><strong id="comic-entry-title" data-copy="comic.title">寄り道の読書室</strong><span class="comic-book-title">Serendipity — 君の名を、もう一度。</span></span>
+          <span class="comic-summary-toggle" aria-hidden="true">＋</span>
+        </summary>
+        <div class="comic-entry-copy">
+          <p class="comic-entry-note" data-copy="comic.entryNote">少しひと休みして、物語のなかへ。自作の漫画を置いてみました。楽しんでもらえたらうれしいです。</p>
+          <p id="comic-entry-status" class="comic-entry-status" role="status">寄り道スタンプを2つ集めると、読書室が開きます。</p>
+          <p id="comic-lock" class="comic-lock">読書室まで、あと2スタンプ</p>
+          <a id="comic-read-link" class="text-link comic-read-link" href="./comic.html" data-copy="comic.read" hidden>漫画を読む ↗</a>
+          <a class="text-link comic-map-link" href="#attractions" data-copy="comic.map">遊び場マップへ ↑</a>
+        </div>
+      </details>
+    </section>
     <section class="farewell wrap"><svg class="farewell-spark" aria-hidden="true"><use href="./assets/characters.svg#spark"></use></svg><p class="eyebrow" data-copy="footer.eyebrow">THANK YOU FOR DROPPING BY</p><h2 data-copy="footer.title">今年も、いっしょに<br>たくさん笑えますように。</h2><p id="greeting" class="greeting-text" data-copy="footer.greeting"></p><button type="button" class="text-link" data-open="post-dialog" data-copy="footer.postLink">あなたへのお手紙はこちら <span aria-hidden="true">↗</span></button></section>
   </main>
   <footer class="site-footer wrap"><a class="footer-brand" href="#top" data-copy="footer.brand">NEW YEAR PARK</a><span data-copy="footer.note">寄り道も、いい一年のはじまり。</span><a href="#top" class="back-top" data-copy="footer.backTop">入口にもどる ↑</a></footer>
@@ -137,6 +139,7 @@
   </dialog>
   <dialog id="post-dialog" class="park-dialog post-dialog" aria-labelledby="letter-title">
     <div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="ポストを閉じる">×</button><div class="post-heading"><svg aria-hidden="true"><use href="./assets/characters.svg#bird"></use></svg><div><p class="eyebrow">ATTRACTION 04</p><h2 id="letter-title" data-copy="post.title">ひみつのポスト</h2></div></div><p class="dialog-intro" data-copy="post.intro">年賀状のIDを教えてください。<br>あなた宛てのお手紙をお届けします。</p>
+      <p id="post-comic-hint" class="post-comic-hint" data-copy="comic.feedbackHint" hidden>年賀状のIDでお手紙を開いて、その下の返信欄から感想を送れます。</p>
       <p id="post-preparing" class="preparing-note" data-copy="post.preparing" hidden>ただいま、お手紙を配達する準備中です。<br>パークの遊び場は、ひと足先に楽しんでいってね。</p>
       <form id="message-form" autocomplete="off"><label for="recipient-id" data-copy="post.idLabel">年賀状に書かれたID</label><input id="recipient-id" name="recipient-id" type="text" maxlength="80" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go" placeholder="例：ABCD-EFGH-2345-6789" data-copy-placeholder="post.idPlaceholder" aria-describedby="id-hint status" required><p id="id-hint" class="hint" data-copy="post.idHint">全角・半角、大文字・小文字、ハイフンの有無はどちらでも大丈夫。</p><button id="submit-button" class="primary-button coral-button" type="submit" data-copy="post.open">メッセージを開く <span aria-hidden="true">↗</span></button></form>
       <p id="status" class="status" role="status" aria-live="polite"></p><article id="message" class="message" tabindex="-1" aria-labelledby="recipient-name" hidden><p class="eyebrow">A LETTER, JUST FOR YOU</p><h3 id="recipient-name"></h3><p id="message-body"></p><section id="reply-section" class="reply-section" hidden>
