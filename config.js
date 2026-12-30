@@ -1,4 +1,4 @@
+// GASの公開エンドポイント。署名鍵・シートID・個別IDは含めない。
 window.NENGA_CONFIG = Object.freeze({
-  // GASウェブアプリの /exec URL。シートID・TOKEN_SECRET・個別IDは置かない。
-  apiUrl: "",
+  "apiUrl": "https://script.google.com/macros/s/AKfycbz3s8NG1XxNUauaCf8CJChUeqV2JnvYwsMV7h-xMD53lEQ_6B09092qlNaOnIGGiEdT/exec"
 });
