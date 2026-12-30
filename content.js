@@ -18,8 +18,10 @@
       if (Object.hasOwn(texts, element.dataset.copyPlaceholder)) element.placeholder = text(element.dataset.copyPlaceholder);
     });
     document.title = text("site.title");
-    document.getElementById("year").textContent = text("site.year");
-    document.getElementById("parade-year").textContent = text("site.year");
+    for (const id of ["year", "parade-year"]) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = text("site.year");
+    }
   }
   function validFortunes(rows) {
     const ids = new Set();

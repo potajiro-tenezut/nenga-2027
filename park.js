@@ -3,24 +3,27 @@
   const $ = (id) => document.getElementById(id);
   const t = (key, variables) => window.ParkContent.text(key, variables);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const stampKeys = ["wheel", "fortune", "star", "post"];
-  const storageKey = "new-year-park-2027-stamps-v2";
-  let saved = [];
-  try { saved = JSON.parse(window.localStorage.getItem(storageKey) || "[]"); } catch { /* 保存不可でも遊べる */ }
-  const stamps = new Set(Array.isArray(saved) ? saved.filter((key) => stampKeys.includes(key)) : []);
+  const passport = window.ParkPassport;
+  const stampKeys = passport.keys;
   const dialogOpeners = new WeakMap();
   let confettiTimer, rideTimer, fortuneTimer;
   let stars = 0;
 
   function updateStamps() {
     document.querySelectorAll("[data-stamp]").forEach((element) => {
-      const collected = stamps.has(element.dataset.stamp);
+      const collected = passport.has(element.dataset.stamp);
       element.classList.toggle("collected", collected);
       element.querySelector(".stamp-state").textContent = t(collected ? "passport.collected" : "passport.notYet");
     });
-    $("stamp-count").textContent = String(stamps.size);
-    $("parade-button").disabled = stamps.size < stampKeys.length;
-    $("parade-button").textContent = stamps.size === stampKeys.length ? t("passport.open") : t("passport.locked", { remaining: stampKeys.length - stamps.size });
+    $("stamp-count").textContent = String(passport.count());
+    $("parade-button").disabled = passport.count() < stampKeys.length;
+    $("parade-button").textContent = passport.count() === stampKeys.length ? t("passport.open") : t("passport.locked", { remaining: stampKeys.length - passport.count() });
+    const unlocked = passport.canReadComic();
+    $("comic-entry").classList.toggle("is-unlocked", unlocked);
+    $("comic-read-link").hidden = !unlocked;
+    $("comic-lock").hidden = unlocked;
+    $("comic-lock").textContent = t("comic.locked", { remaining: Math.max(0, 2 - passport.count()) });
+    $("comic-entry-status").textContent = t(unlocked ? "comic.unlocked" : "comic.unlockHint");
   }
   function celebrate() {
     const container = $("confetti");
@@ -35,11 +38,8 @@
     confettiTimer = window.setTimeout(() => container.replaceChildren(), 3400);
   }
   function collectStamp(key) {
-    if (stamps.has(key)) return;
-    stamps.add(key);
-    try { window.localStorage.setItem(storageKey, JSON.stringify([...stamps])); } catch { /* プライベートブラウズ等 */ }
-    updateStamps();
-    $("stamp-status").textContent = `${t(`${key}.title`)}のスタンプをあつめました。${stamps.size} / ${stampKeys.length}。`;
+    if (!passport.collect(key)) return;
+    $("stamp-status").textContent = `${t(`${key}.title`)}のスタンプをあつめました。${passport.count()} / ${stampKeys.length}。`;
     celebrate();
   }
   function openDialog(id, trigger) {
@@ -118,8 +118,9 @@
     $("catch-star").hidden = false; $("catch-star").style.left = `${positions[0][0]}%`; $("catch-star").style.top = `${positions[0][1]}%`;
     $("catch-star").focus({ preventScroll: true });
   });
-  $("parade-button").addEventListener("click", () => { if (stamps.size === stampKeys.length) openDialog("parade-dialog", $("parade-button")); });
+  $("parade-button").addEventListener("click", () => { if (passport.count() === stampKeys.length) openDialog("parade-dialog", $("parade-button")); });
   const demo = new URLSearchParams(window.location.search).get("demo") === "1";
   $("post-preparing").hidden = demo || window.NengaAPI.isConfigured();
-  window.addEventListener("park:content", updateStamps); updateStamps();
+  window.addEventListener("park:content", updateStamps);
+  window.addEventListener("park:stamps", updateStamps); updateStamps();
 })();

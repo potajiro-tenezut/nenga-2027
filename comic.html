@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff9ef">
+  <title>Serendipity｜寄り道の読書室</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./comic.css">
+  <script src="./config.js" defer></script>
+  <script src="./content-defaults.js" defer></script>
+  <script src="./api.js" defer></script>
+  <script src="./content.js" defer></script>
+  <script src="./passport.js" defer></script>
+  <script src="./comic-navigation.js" defer></script>
+  <script src="./comic.js" defer></script>
+</head>
+<body class="reading-room">
+  <header class="reader-header">
+    <a href="./#comic" class="reader-back">← <span data-copy="comic.back">パークにもどる</span></a>
+    <p class="eyebrow" data-copy="comic.title">寄り道の読書室</p>
+  </header>
+  <main class="reader-main">
+    <h1 class="reader-title">Serendipity <span>— 君の名を、もう一度。</span></h1>
+    <section id="reader-locked" class="reader-locked" aria-label="読書室の入口">
+      <p data-copy="comic.unlockHint">寄り道スタンプを2つ集めると、読書室が開きます。</p>
+      <p id="reader-lock-count" role="status"></p>
+      <a href="./#attractions" class="primary-button coral-button" data-copy="comic.map">遊び場マップへ ↑</a>
+    </section>
+    <section id="reader" aria-label="漫画ビューア" hidden>
+      <p class="reader-hint" data-copy="comic.swipeHint">右にスワイプで次のページへ。左にスワイプでもどります。</p>
+      <div class="reader-tools"><label for="reader-page">ページを選ぶ</label><select id="reader-page" aria-label="読みたいページ"></select><button id="reader-restart" type="button" class="text-link" data-copy="comic.restart">表紙から読む</button></div>
+      <div id="reader-stage" class="reader-stage" aria-label="漫画のページ（右にスワイプで次へ）"></div>
+      <p id="reader-load-status" class="reader-load-status" role="status"></p>
+      <button id="reader-retry" class="reader-retry" type="button" data-copy="comic.retry" hidden>もう一度読み込む</button>
+      <p id="reader-finished" class="reader-finished" data-copy="comic.finished" hidden>最後まで読んでくれて、ありがとう。ひみつのポストから、感想も送れます。</p>
+      <nav class="reader-navigation" aria-label="ページ送り">
+        <button id="reader-next" type="button" data-copy="comic.next">← 次のページ</button>
+        <span id="reader-counter" role="status" aria-live="polite" aria-atomic="true"></span>
+        <button id="reader-previous" type="button" data-copy="comic.previous">前のページ →</button>
+      </nav>
+    </section>
+    <noscript><p class="reader-locked">漫画を開くにはJavaScriptを有効にして、パークで寄り道スタンプを2つ集めてください。</p></noscript>
+  </main>
+  <footer class="reader-footer"><a href="./#comic" class="text-link" data-copy="comic.back">パークにもどる</a></footer>
+</body>
+</html>

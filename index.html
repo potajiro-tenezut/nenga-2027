@@ -15,6 +15,7 @@
   <script src="./api.js" defer></script>
   <script src="./content.js" defer></script>
   <script src="./fortune.js" defer></script>
+  <script src="./passport.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./park.js" defer></script>
 </head>
@@ -88,6 +89,21 @@
         <div class="passport-progress"><p><strong id="stamp-count">0</strong><span> / 4 stamps</span></p><button id="parade-button" class="parade-button" type="button" disabled><span aria-hidden="true">✧</span> パレードまで、あと4つ</button></div>
         <p id="stamp-status" class="sr-only" role="status" aria-live="polite"></p>
       </section>
+    </section>
+    <section id="comic" class="comic-entry wrap" aria-labelledby="comic-entry-title">
+      <div id="comic-entry" class="comic-ticket">
+        <div class="comic-cover-wrap"><img class="comic-cover" src="./assets/comic/cover.webp" alt="漫画 Serendipity の表紙" width="420" height="596" loading="lazy"><span class="comic-cover-tag" aria-hidden="true">A LITTLE READING ROOM</span></div>
+        <div class="comic-entry-copy">
+          <p class="eyebrow" data-copy="comic.eyebrow">A STORY ON YOUR WAY</p>
+          <h2 id="comic-entry-title" data-copy="comic.title">寄り道の読書室</h2>
+          <p class="comic-book-title">Serendipity <span>— 君の名を、もう一度。</span></p>
+          <p class="comic-entry-note" data-copy="comic.entryNote">少しひと休みして、物語のなかへ。自作の漫画を置いてみました。楽しんでもらえたらうれしいです。</p>
+          <p id="comic-entry-status" class="comic-entry-status" role="status">寄り道スタンプを2つ集めると、読書室が開きます。</p>
+          <p id="comic-lock" class="comic-lock">読書室まで、あと2スタンプ</p>
+          <a id="comic-read-link" class="primary-button coral-button" href="./comic.html" data-copy="comic.read" hidden>漫画を読む ↗</a>
+          <a class="text-link comic-map-link" href="#attractions" data-copy="comic.map">遊び場マップへ ↑</a>
+        </div>
+      </div>
     </section>
     <section id="friends" class="friends-section"><div class="wrap">
       <div class="section-heading"><div><p class="eyebrow" data-copy="guide.eyebrow">TAKE YOUR TIME</p><h2 data-copy="guide.title">ここでは、自分のペースで。</h2></div><p class="section-note" data-copy="guide.note">好きなところから、楽しんでいってください。</p></div>
