@@ -30,7 +30,7 @@
 .reader-locked { padding:65px 24px; line-height:2; }
 .reader-locked .primary-button { margin-top:20px; }
 /* PCは見出しと操作欄を除いた残りの高さに、1ページを丸ごと収める。 */
-@media(min-width:800px) {
+@media(min-width:600px) {
   .reader-zoom { display:inline-flex; align-items:center; }
   .reading-room:not(.reader-zoomed) { height:100vh; height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
   .reading-room:not(.reader-zoomed) .reader-header { width:min(1100px,100%); padding:12px 24px; }
