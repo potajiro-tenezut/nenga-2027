@@ -9,12 +9,12 @@
   <link rel="stylesheet" href="./style.css?v=20261230-thumbnail">
   <link rel="stylesheet" href="./comic.css?v=20261231-click">
   <script src="./config.js" defer></script>
-  <script src="./content-defaults.js?v=20261231-access" defer></script>
+  <script src="./content-defaults.js?v=20261231-id9" defer></script>
   <script src="./api.js" defer></script>
   <script src="./content.js" defer></script>
-  <script src="./passport.js" defer></script>
+  <script src="./passport.js?v=20261231-id9" defer></script>
   <script src="./comic-navigation.js" defer></script>
-  <script src="./comic.js?v=20261231-click" defer></script>
+  <script src="./comic.js?v=20261231-id9" defer></script>
 </head>
 <body class="reading-room">
   <header class="reader-header">
@@ -24,9 +24,9 @@
   <main class="reader-main">
     <h1 class="reader-title">Serendipity <span>— 君の名を、もう一度。</span></h1>
     <section id="reader-locked" class="reader-locked" aria-label="読書室の入口">
-      <p data-copy="comic.unlockHint">寄り道スタンプを2つ集めると、読書室が開きます。</p>
+      <p data-copy="comic.unlockHint">お手紙の確認と、ほかの寄り道をひとつ。スタンプ2つ以上で読書室が開きます。</p>
       <p id="reader-lock-count" role="status"></p>
-      <a href="./#attractions" class="primary-button coral-button" data-copy="comic.map">遊び場マップへ ↑</a>
+      <a href="./#post" class="primary-button coral-button" data-copy="comic.map">遊び場マップへ ↑</a>
     </section>
     <section id="reader" aria-label="漫画ビューア" hidden>
       <p class="reader-hint" data-copy="comic.swipeHint">右にスワイプで次のページへ。左にスワイプでもどります。</p>
@@ -45,7 +45,7 @@
         <button id="reader-previous" type="button" data-copy="comic.previous">前のページ →</button>
       </nav>
     </section>
-    <noscript><p class="reader-locked">漫画を開くにはJavaScriptを有効にして、パークで寄り道スタンプを2つ集めてください。</p></noscript>
+    <noscript><p class="reader-locked">漫画を開くにはJavaScriptを有効にして、パークで年賀状のIDでお手紙を確認し、ほかの寄り道をひとつ楽しんでください。</p></noscript>
   </main>
   <footer class="reader-footer"><a href="./#comic" class="text-link" data-copy="comic.back">パークにもどる</a></footer>
 </body>

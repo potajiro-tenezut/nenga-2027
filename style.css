@@ -2200,3 +2200,5 @@ body:has(dialog[open]) {
 .comic-read-link { display:inline-block; padding-block:6px; font-size:12px; font-weight:600; }
 .post-comic-hint { font-size:12px; line-height:1.9; padding:12px 14px; border-radius:7px; background:#edf1e7; }
 @media(max-width:500px) { .comic-entry { margin-top:16px; } .comic-extra { gap:12px; padding-top:16px; } .comic-thumbnail { flex-basis:48px; width:48px; max-width:48px; height:68px; } .comic-entry-copy h3 { font-size:14px; } .comic-book-title { font-size:10px; } .comic-entry-note { font-size:11px; } }
+
+#passport-content:not([hidden]) { display: contents; }

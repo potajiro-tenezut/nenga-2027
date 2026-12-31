@@ -18,6 +18,10 @@
     $("stamp-count").textContent = String(passport.count());
     $("parade-button").disabled = passport.count() < stampKeys.length;
     $("parade-button").textContent = passport.count() === stampKeys.length ? t("passport.open") : t("passport.locked", { remaining: stampKeys.length - passport.count() });
+    const authenticated = passport.isAuthenticated();
+    $("passport-content").hidden = !authenticated;
+    $("passport-locked").hidden = authenticated;
+    $("comic").hidden = !authenticated;
     const unlocked = passport.canReadComic();
     $("comic-entry").classList.toggle("is-unlocked", unlocked);
     $("comic-read-link").hidden = !unlocked;
@@ -46,7 +50,7 @@
     const dialog = $(id);
     if (!dialog || dialog.open) return;
     dialogOpeners.set(dialog, trigger); dialog.showModal();
-    if (id === "post-dialog") collectStamp("post");
+
     if (id === "parade-dialog") celebrate();
   }
   document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => openDialog(button.dataset.open, button)));
