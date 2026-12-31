@@ -10,7 +10,8 @@
 .reader-tools select { font:inherit; padding:7px 9px; border:1px solid #c6c8bb; border-radius:6px; background:var(--paper); color:var(--ink); }
 .reader-tools .text-link { font-size:12px; }
 .reader-zoom { display:none; }
-.reader-stage { margin:0 auto; width:min(100%,640px); aspect-ratio:1400/1987; background:#fff; box-shadow:0 8px 32px #344c4312; touch-action:pan-y pinch-zoom; }
+.reader-stage { display:block; padding:0; border:0; margin:0 auto; width:min(100%,640px); aspect-ratio:1400/1987; background:#fff; box-shadow:0 8px 32px #344c4312; touch-action:pan-y pinch-zoom; }
+.reader-stage[aria-disabled="true"] { cursor:default; }
 .reader-stage img { width:100%; height:auto; display:block; user-select:none; -webkit-user-drag:none; }
 .reader-stage[aria-busy="true"] { background:#e8e4da; }
 .reader-load-status { font-size:13px; padding:0 20px; line-height:1.8; }
