@@ -11,18 +11,18 @@
   <link rel="preload" as="image" href="./assets/park-hero.jpg">
   <link rel="stylesheet" href="./style.css?v=20261230-thumbnail">
   <script src="./config.js" defer></script>
-  <script src="./content-defaults.js" defer></script>
+  <script src="./content-defaults.js?v=20261231-numeric8" defer></script>
   <script src="./api.js" defer></script>
   <script src="./content.js" defer></script>
   <script src="./fortune.js" defer></script>
   <script src="./passport.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=20261231-numeric8" defer></script>
   <script src="./park.js" defer></script>
   <script src="./post-route.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#attractions">遊び場へスキップ</a>
-  <p id="demo-banner" class="demo-banner" hidden>サンプルのパークです。ポストでは ID「DEMO-2027」でお手紙を試せます。</p>
+  <p id="demo-banner" class="demo-banner" hidden>サンプルのパークです。ポストでは ID「00002027」でお手紙を試せます。</p>
   <header class="site-header wrap">
     <a class="brand" href="#top" aria-label="ニューイヤーパーク トップ">
       <svg class="brand-mascot" aria-hidden="true"><use href="./assets/characters.svg#host"></use></svg>
@@ -139,7 +139,7 @@
     <div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="ポストを閉じる">×</button><div class="post-heading"><svg aria-hidden="true"><use href="./assets/characters.svg#bird"></use></svg><div><p class="eyebrow">ATTRACTION 04</p><h2 id="letter-title" data-copy="post.title">ひみつのポスト</h2></div></div><p class="dialog-intro" data-copy="post.intro">年賀状のIDを教えてください。<br>あなた宛てのお手紙をお届けします。</p>
       <p id="post-comic-hint" class="post-comic-hint" data-copy="comic.feedbackHint" hidden>年賀状のIDでお手紙を開いて、その下の返信欄から感想を送れます。</p>
       <p id="post-preparing" class="preparing-note" data-copy="post.preparing" hidden>ただいま、お手紙を配達する準備中です。<br>パークの遊び場は、ひと足先に楽しんでいってね。</p>
-      <form id="message-form" autocomplete="off"><label for="recipient-id" data-copy="post.idLabel">年賀状に書かれたID</label><input id="recipient-id" name="recipient-id" type="text" maxlength="80" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go" placeholder="例：ABCD-EFGH-2345-6789" data-copy-placeholder="post.idPlaceholder" aria-describedby="id-hint status" required><p id="id-hint" class="hint" data-copy="post.idHint">全角・半角、大文字・小文字、ハイフンの有無はどちらでも大丈夫。</p><button id="submit-button" class="primary-button coral-button" type="submit" data-copy="post.open">メッセージを開く <span aria-hidden="true">↗</span></button></form>
+      <form id="message-form" autocomplete="off"><label for="recipient-id" data-copy="post.idLabel">年賀状に書かれたID</label><input id="recipient-id" name="recipient-id" type="text" inputmode="numeric" pattern="[0-9０-９]{8}" minlength="8" maxlength="8" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go" placeholder="例：12345678" data-copy-placeholder="post.idPlaceholder" aria-describedby="id-hint status" required><p id="id-hint" class="hint" data-copy="post.idHint">ハイフンなしの数字8桁を入力してください。全角の数字でも大丈夫です。</p><button id="submit-button" class="primary-button coral-button" type="submit" data-copy="post.open">メッセージを開く <span aria-hidden="true">↗</span></button></form>
       <p id="status" class="status" role="status" aria-live="polite"></p><article id="message" class="message" tabindex="-1" aria-labelledby="recipient-name" hidden><p class="eyebrow">A LETTER, JUST FOR YOU</p><h3 id="recipient-name"></h3><p id="message-body"></p><section id="reply-section" class="reply-section" hidden>
         <h4 data-copy="reply.title">ひとこと、お返事を。</h4><p class="reply-intro" data-copy="reply.intro">お返事は送り主だけが読むスプレッドシートに届きます。この画面を閉じると、入力内容は消えます。</p>
         <form id="reply-form" autocomplete="off"><label for="reply-text" data-copy="reply.label">返信メッセージ（1,000文字まで）</label><textarea id="reply-text" name="reply-text" rows="5" maxlength="1000" required data-copy-placeholder="reply.placeholder" placeholder="今年もよろしく！ など、気軽にどうぞ。" aria-describedby="reply-count reply-status reply-remaining"></textarea><div class="reply-meta"><span id="reply-remaining"></span><span id="reply-count">0 / 1,000</span></div><div class="honeypot" aria-hidden="true"><label for="reply-website">Webサイト（空欄のまま）</label><input id="reply-website" name="website" tabindex="-1" autocomplete="off"></div><button id="reply-button" type="submit" class="primary-button coral-button" data-copy="reply.send">返信を送る ↗</button></form><p id="reply-status" class="status" role="status" aria-live="polite"></p>

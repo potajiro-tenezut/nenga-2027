@@ -9,9 +9,9 @@
   let pendingReply = null;
   let demoRemaining = 3;
   $("demo-banner").hidden = !demo;
-  if (demo) $("id-hint").textContent = "サンプルID：DEMO-2027。お手紙・返信はデモで、実際には送信・保存しません。";
+  if (demo) $("id-hint").textContent = "サンプルID：00002027。お手紙・返信はデモで、実際には送信・保存しません。";
 
-  function normalizeId(value) { return String(value).normalize("NFKC").toUpperCase().replace(/[\s\-‐‑‒–—―−ー]/g, ""); }
+  function normalizeId(value) { return String(value).normalize("NFKC").trim(); }
   function hideMessage() {
     message.hidden = true;
     $("recipient-name").textContent = "";
@@ -61,7 +61,7 @@
     const controller = new AbortController(); activeRequest = controller;
     const id = normalizeId(input.value);
     hideMessage(); status.textContent = ""; input.removeAttribute("aria-invalid");
-    if (!/^[A-Z0-9]{8,32}$/.test(id)) {
+    if (!/^[0-9]{8}$/.test(id)) {
       input.setAttribute("aria-invalid", "true"); status.textContent = t("post.invalid"); input.focus(); activeRequest = null; return;
     }
     if (!demo && !window.NengaAPI.isConfigured()) { status.textContent = t("post.preparing"); activeRequest = null; return; }
@@ -70,7 +70,7 @@
     try {
       let data;
       if (demo) {
-        if (id !== "DEMO2027") throw new window.NengaAPI.ApiError("NOT_FOUND");
+        if (id !== "00002027") throw new window.NengaAPI.ApiError("NOT_FOUND");
         data = { recipient: "サンプルさんへ", message: "年賀状を見てくれてありがとう。\nこれは画面確認用のお手紙です。\n今年も、たくさん笑って過ごせますように。", replyEnabled: demoRemaining > 0, replyRemaining: demoRemaining, replyToken: "demo-token" };
       } else data = await window.NengaAPI.request("message", { id }, { signal: controller.signal });
       if (controller.signal.aborted || activeRequest !== controller) return;
