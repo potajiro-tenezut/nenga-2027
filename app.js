@@ -64,6 +64,10 @@
     if (!/^[0-9]{9}$/.test(id)) {
       input.setAttribute("aria-invalid", "true"); status.textContent = t("post.invalid"); input.focus(); activeRequest = null; return;
     }
+    if (id === "123456789") {
+      clearView(); window.ParkPassport?.signOut();
+      window.location.assign("./invitation.html"); return;
+    }
     if (!demo && !window.NengaAPI.isConfigured()) { status.textContent = t("post.preparing"); activeRequest = null; return; }
     button.disabled = true; button.textContent = t("post.busy");
     $("message-form").setAttribute("aria-busy", "true"); status.textContent = t("post.loading");

@@ -1,0 +1,23 @@
+
+.invitation-page {background:var(--paper);}
+.invitation-header {display:flex;justify-content:space-between;padding-block:28px;border-bottom:1px solid #d8d9c8;font-size:12px;letter-spacing:.1em;}
+.invitation-main {max-width:1060px;padding-block:64px 40px;}
+.invitation-hero {display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;}
+.invitation-hero h1 {font-size:clamp(32px,4.2vw,54px);line-height:1.5;letter-spacing:.07em;margin:22px 0;}
+.invitation-intro {font-size:15px;line-height:2.2;white-space:pre-line;color:var(--muted);}
+.invitation-ticket {position:relative;background:#faf2dc;border:1px solid #dfd7bd;border-radius:16px;padding:30px;transform:rotate(2deg);box-shadow:10px 12px 0 #e5e9da;}
+.invitation-ticket h2 {font-size:21px;line-height:1.6;margin:14px 0;}
+.invitation-ticket p:not(.eyebrow) {font-size:13px;line-height:2;white-space:pre-line;}
+.invitation-mascot {display:block;width:112px;height:112px;margin:0 auto 20px;}
+.invitation-stub {display:block;border-top:1px dashed #bdb48e;padding-top:17px;margin-top:25px;text-align:center;font-size:10px;letter-spacing:.25em;color:#81774b;}
+.invitation-previews {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:65px 0 38px;}
+.invitation-number {font:italic 30px Georgia,serif;color:#6b967c;}
+.invitation-previews h2 {font-size:16px;line-height:1.7;margin:15px 0 10px;}
+.invitation-previews p {font-size:13px;line-height:2;color:var(--muted);}
+.invitation-cta {display:block;width:fit-content;text-decoration:none;margin:0 auto 50px;}
+.invitation-request {scroll-margin-top:25px;text-align:center;border-block:1px solid #dfd7bd;padding:38px 22px;background:#f1f1e5;}
+.invitation-request h2 {font-size:25px;margin:16px 0;}
+.invitation-request p {line-height:2;white-space:pre-line;font-size:14px;}
+.invitation-request .hint {font-size:11px;color:var(--muted);margin-bottom:25px;}
+.invitation-return {text-align:center;margin-top:32px;}
+@media(max-width:700px){.invitation-main{padding-top:35px;}.invitation-hero{grid-template-columns:1fr;gap:25px;}.invitation-ticket{margin:0 6px;}.invitation-previews{grid-template-columns:1fr;gap:15px;margin-top:45px;}.invitation-previews article{border-bottom:1px dashed #d8d9c8;padding-bottom:15px;}.invitation-number{float:left;margin-right:15px;}.invitation-previews h2{margin-top:5px;}.invitation-request{padding-inline:15px;}.invitation-request p{font-size:13px;}}
