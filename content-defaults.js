@@ -172,7 +172,7 @@ window.PARK_DEFAULTS = Object.freeze({
   fortunes: [
     { id: "daikichi", rank: "大吉", title: "うれしいことが、ふくらむ一年。", message: "気になっていたことに、まず一歩。\n小さな挑戦が、思いがけない楽しみにつながりそう。", weight: 30, secret: false },
     { id: "kichi", rank: "吉", title: "いつもの毎日に、いい出会い。", message: "おいしいもの、楽しい会話、心地よい時間。\n身近な「いいな」を、大切にする一年に。", weight: 40, secret: false },
-    { id: "chukichi", rank: "中吉", title: "のんびり進んで、しっかり実る。", message: "急がず、自分のペースで大丈夫。\n続けてきたことが、少しずつ形になりそう。", weight: 29, secret: false },
-    { id: "secret", rank: "虹色の大吉", title: "めったに出会えない、特別な一枚！", message: "小さな偶然が、すてきな思い出になる予感。\nこの一年にも、たくさんのワクワクを。", weight: 1, secret: true }
+    { id: "chukichi", rank: "中吉", title: "のんびり進んで、しっかり実る。", message: "急がず、自分のペースで大丈夫。\n続けてきたことが、少しずつ形になりそう。", weight: 25, secret: false },
+    { id: "secret", rank: "虹色の大吉", title: "めったに出会えない、特別な一枚！", message: "小さな偶然が、すてきな思い出になる予感。\nこの一年にも、たくさんのワクワクを。", weight: 5, secret: true }
   ]
 });
